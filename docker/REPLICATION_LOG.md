@@ -72,7 +72,8 @@ Run time about 8 s. Build log: `/data/ecervera/replication_scratch/elegracer__sa
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/elegracer__savitzky-golay-filtering-on-so3
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/elegracer__savitzky-golay-filtering-on-so3.git
+cd elegracer__savitzky-golay-filtering-on-so3
 docker build --progress=plain -t osrr/elegracer__savitzky-golay-filtering-on-so3:demo .
 docker run --rm --name osrr_sgso3 -v $PWD/out:/out osrr/elegracer__savitzky-golay-filtering-on-so3:demo
 # other noise draw, numbers only:
