@@ -27,3 +27,10 @@ docker run --rm --name osrr_sgso3 -v $PWD/out:/out osrr/elegracer__savitzky-gola
 ```
 
 `docker/run_demo.sh` runs `docker/demo.m` under `xvfb-run`: it seeds the RNG (`SEED`, default 1), translates `SavitzkyGolaySO3.m` with `docker/octave/octavize.m` (+ `setel.m` shim) into `/tmp/SavitzkyGolaySO3_octave.m`, sources it, prints a table of mean rotation / velocity / acceleration errors (measurement or finite differencing vs. SG on SO(3)) and `[demo] RESULT: PASS` if the SG estimate beats the baseline on all three, the estimates are orthogonal and (numerically) real, and the four figures were written. Figures and the translated script are copied to `/out`. `DO_PLOTS=0` runs only the numerical part. No GPU, no ROS. LaTeX in labels is shown as raw text (Octave has no LaTeX interpreter).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/elegracer__savitzky-golay-filtering-on-so3:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/elegracer__savitzky-golay-filtering-on-so3:demo osrr/elegracer__savitzky-golay-filtering-on-so3:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
