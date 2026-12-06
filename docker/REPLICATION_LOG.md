@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/demo.m, docker/octave/octavize.m, docker/octave/setel.m
 base_image: ubuntu:24.04
-gpu_required: no
+gpu_required: "no"
 data: synthetic
-demo: runs the paper script SavitzkyGolaySO3.m in headless Octave (seeded): SG filter on SO(3) vs finite differencing on a noisy 200 Hz rotation trajectory, error table + the 4 paper figures as PDF
+demo: "runs the paper script SavitzkyGolaySO3.m in headless Octave (seeded): SG filter on SO(3) vs finite differencing on a noisy 200 Hz rotation trajectory, error table + the 4 paper figures as PDF"
 run_command: docker build --progress=plain -t osrr/elegracer__savitzky-golay-filtering-on-so3:demo . && docker run --rm --name osrr_sgso3 -v $PWD/out:/out osrr/elegracer__savitzky-golay-filtering-on-so3:demo
 result: success
-result_detail: seed 1: mean error meas/FD vs SG -> rotation 0.0991 vs 0.0230 rad, omega 13.81 vs 0.629 rad/s, domega 2392 vs 15.6 rad/s^2; 4 figures written; seeds 2,3 similar; RESULT: PASS
+result_detail: "seed 1: mean error meas/FD vs SG -> rotation 0.0991 vs 0.0230 rad, omega 13.81 vs 0.629 rad/s, domega 2392 vs 15.6 rad/s^2; 4 figures written; seeds 2,3 similar; RESULT: PASS"
 fixes: run-time translation of MATLAB-only graphics syntax (handle dot notation -> get/set, groot legend/ticklabel interpreter defaults, ambiguous 'rend' abbreviation, RGBA colour); fonts-freefont-otf needed for Octave text rendering under Xvfb; source() instead of run() to keep cwd; tolerance for Octave logm round-off imaginary parts
 image_size: 949 MB
 build_minutes: 2
 work_minutes: 30
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
